@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بحث حسابات الألعاب - ستيم أوفلاين</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px 14px 40px;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 23px;
+      margin: 0 0 6px;
+      color: #38bdf8;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .alert {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .search-box {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      margin-bottom: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 2px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      outline: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    input:focus {
+      border-color: #38bdf8;
+    }
+    .count {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      text-align: left;
+      direction: ltr;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .game-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 7px 0;
+      background: #0f172a;
+      padding: 9px 12px;
+      border-radius: 10px;
+      direction: ltr;
+      text-align: left;
+      font-size: 14px;
+    }
+    .val {
+      word-break: break-all;
+      color: #e2e8f0;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .note {
+      font-size: 12.5px;
+      color: #fbbf24;
+      margin-top: 8px;
+    }
+    .footer-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bot-link {
+      color: #38bdf8;
+      text-decoration: none;
+      direction: ltr;
+      font-weight: bold;
+    }
+    .empty {
+      text-align: center;
+      padding: 24px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>بحث حسابات الألعاب</h1>
+      <div class="subtitle">اكتب اسم اللعبة أو الحساب للبحث السريع ونسخ البيانات</div>
+    </header>
+
+    <div class="alert">
+      <strong>تنبيه مهم جداً:</strong> بعض كلمات السر تحتوي على رموز خاصة مثل (<code>!</code> <code>#</code> <code>@</code>) وتكون في نهاية الباسورد وليس في بدايته. تأكد من كتابة الباسورد كاملاً كما هو موضح بدون زيادة أو نقصان.
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="اكتب اسم اللعبة هنا (مثال: Resident Evil, GTA V, 007)..." oninput="renderGames()" />
+    </div>
+
+    <div class="count" id="countText"></div>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const games = [
+  {
+    "name": "بكج 14500 لعبة",
+    "user": "vipxdxr",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة 1150 بكج (GTA V + RDR2)",
+    "user": "nc1965vanessavillatoro",
+    "pass": "00dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة ريد ديد ريدمبشن 2 (Red Dead Redemption 2)",
+    "user": "9500ngns",
+    "pass": "1ddv1122333qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة ريد ديد ريدمبشن 2 (Red Dead Redemption 2)",
+    "user": "067nhfch",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة (GTA V)",
+    "user": "7egsbroqekky",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة كود + 1500 لعبة",
+    "user": "kypscwfz",
+    "pass": "00qwerqwer",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة ميتل كير",
+    "user": "Metalgearddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Black Ops 3",
+    "user": "72966epqtv",
+    "pass": "00qwerqwer",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة Resident Evil كاملة",
+    "user": "15225rdoetdz",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 4 Remake (مع Cold DLC) - حساب 1",
+    "user": "dtmhincw",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 4 Remake (مع Cold DLC) - حساب 2",
+    "user": "reddv4Res",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 4 Remake",
+    "user": "97768ggsvg",
+    "pass": "00dxrdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 1",
+    "user": "78360xksqj",
+    "pass": "76397ajcdk",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 2",
+    "user": "55891baors",
+    "pass": "23518ydswd",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 3",
+    "user": "vzendabipq",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 4",
+    "user": "27592jbcbu",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 5",
+    "user": "zuig4h0n",
+    "pass": "000dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 6",
+    "user": "917971mhepx",
+    "pass": "000dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 7",
+    "user": "156387cbuho",
+    "pass": "000dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Resident Evil 9 - حساب 8",
+    "user": "Pa0Ir5Sg3Rc5",
+    "pass": "000dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Crimson Desert - حساب 1",
+    "user": "63568qlunb",
+    "pass": "1122dxrdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Crimson Desert - حساب 2",
+    "user": "04566iffxa",
+    "pass": "1122dxrdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Crimson Desert - حساب 3",
+    "user": "9828763ar",
+    "pass": "1122dxrdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Crimson Desert - حساب 4",
+    "user": "80382wmxbt",
+    "pass": "2cr112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Crimson Desert - حساب 5",
+    "user": "wz7tf1dz0sx7",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Samson - حساب 1",
+    "user": "Samsonddv",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Death Stranding 2 - حساب 1",
+    "user": "02063wvdfb",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Mouse P.I. For Hire - حساب 1",
+    "user": "1Mousedv",
+    "pass": "112233qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة جنرال زيرو",
+    "user": "003dxr",
+    "pass": "00dxrdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Assassin's Creed Shadows",
+    "user": "87144bkbp",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "متوقفة حالياً بسبب مشاكل يوبي سوفت الأوفلاين"
+  },
+  {
+    "name": "Assassin's Creed Mirage",
+    "user": "79223pdrej",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "متوقفة حالياً بسبب مشاكل يوبي سوفت الأوفلاين"
+  },
+  {
+    "name": "سلسلة Assassin's Creed + Far Cry",
+    "user": "pspovcpy",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "متوقفة حالياً بسبب مشاكل يوبي سوفت الأوفلاين"
+  },
+  {
+    "name": "سلسلة Mafia كاملة",
+    "user": "dzuonvyz",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Mafia the Old Country",
+    "user": "Lw9Gn7Nf0Cp6",
+    "pass": "Fk8Di8Qd2Gh4",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة Spider-Man",
+    "user": "3958784379",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Spider-Man 2",
+    "user": "593694xq",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "بكج محاكيات (+900)",
+    "user": "5500hwgned",
+    "pass": "00dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "محاكي المزارع 25",
+    "user": "83857nqvoz",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Nioh 3",
+    "user": "85066eefnz",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Supermarket Simulator",
+    "user": "48433lhsw",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "The First Berserk Khazan",
+    "user": "7256405654",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Inzoi",
+    "user": "Inzoiddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Stellar Blade",
+    "user": "Zt4Ff1Uc9Ah6",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Vampire Bloodline",
+    "user": "vampddv",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Little Nightmare 3",
+    "user": "littlenmddv",
+    "pass": "DDV112233QQ",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dispatch Deluxe Edition",
+    "user": "8627654472",
+    "pass": "4560tdup",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Demon Slayer Hinokami",
+    "user": "Bk6Qv1Ep1Jp9",
+    "pass": "Eb2Dg0Rl4Jv2",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "WWE 2K25",
+    "user": "62707denz",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Detroit",
+    "user": "3472960creva",
+    "pass": "397APajGW",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Elden Ring Nightrein",
+    "user": "eldennrddv",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Doom The Dark Ages",
+    "user": "23844uofvu",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dying Light 2",
+    "user": "3075professionaltern",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "بكج ألعاب رعب",
+    "user": "pbld1g1s0",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Elder Scroll Oblivion",
+    "user": "tesoddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Sons of the Forest",
+    "user": "Xn0Hf5Px0Eh8",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Naruto x Boruto Ultimate Ninja Storm Connections",
+    "user": "animeddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Silent Hill 2",
+    "user": "12343_silent",
+    "pass": "112233QQ@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "The Last of Us (Part 1)",
+    "user": "1804172029",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "The Last of Us Part II",
+    "user": "64496lftnw",
+    "pass": "R56331ihon",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Split Function",
+    "user": "87839shqh",
+    "pass": "112233qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Wuchang Fallen Father",
+    "user": "Wuhddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Monster Hunter Wild",
+    "user": "64953nsrz",
+    "pass": "112233qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Kingdom Come Deliverance 2",
+    "user": "21kingcd",
+    "pass": "112233qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dragon Ball Sparking Zero",
+    "user": "sp_dragonball",
+    "pass": "112233QQ@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dynasty Warriors",
+    "user": "DSWRDM",
+    "pass": "112233qq@@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Final Fantasy Rebirth 7",
+    "user": "47fantasy_Final",
+    "pass": "1122331Qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "The Witcher 3",
+    "user": "05050lqiz",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Lies of P",
+    "user": "Liesofpddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Forza",
+    "user": "16342epc",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Assetto Corsa",
+    "user": "3675xxpyen",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Mindseye",
+    "user": "mindseyeddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Hogwarts Legacy",
+    "user": "nmgzb1sbccs9",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Black Myth Wukong - حساب 1",
+    "user": "80918kwbcj",
+    "pass": "1122QQAA@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Black Myth Wukong - حساب 2",
+    "user": "2743ofiraq",
+    "pass": "1122QQAA@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Black Myth Wukong - حساب 3",
+    "user": "0963jkwxte",
+    "pass": "00dxrstore",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Ghost of Tsushima Director's Cut",
+    "user": "812142ClHjC",
+    "pass": "11223344qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "God of War 4",
+    "user": "rubhbc3fad3d3q",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Elden Ring – Shadow of the Erdtree Edition",
+    "user": "xp1zq9uo4ms6",
+    "pass": "00vipxdxr",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dark Souls 1 Remastered",
+    "user": "96912zczb",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dark Souls 2",
+    "user": "30755obnha",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dark Souls 3",
+    "user": "wojrimilenteamadti",
+    "pass": "00dxrvipx",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Sekiro: Shadows Die Twice",
+    "user": "svyatoduhvadim",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Hollow Knight Silksong",
+    "user": "hollowsddv",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Cronos The New Dawn",
+    "user": "cronosddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Metal Gear Delta Remake",
+    "user": "123spystore",
+    "pass": "1_spystore_",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Lost Soul Aside",
+    "user": "wk1bf4rm7xu0",
+    "pass": "44se3du2",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "SHINOBI",
+    "user": "Shinobiddv",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Hell is Us",
+    "user": "94495ezhc",
+    "pass": "Ds0Dk8Ns3Xo0",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Silent Hill F",
+    "user": "Bo4Ym0Md3Gj7",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Dying Light – The Beast",
+    "user": "89666qqgrj",
+    "pass": "82516emlzi",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Borderlands 4",
+    "user": "Dn0Fc5Gt9Zi0",
+    "pass": "Mb7Xx6Ij7Yx9",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "ReAnimal Deluxe Edition",
+    "user": "286503hlqst",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Forza6",
+    "user": "6512ufygz",
+    "pass": "ddv112233qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "@ في نهاية الباسورد"
+  },
+  {
+    "name": "Pragmata",
+    "user": "67140hlie",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "First Light 007 - حساب 1",
+    "user": "48629mkgam",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "First Light 007 - حساب 2",
+    "user": "9038242035",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "First Light 007 - حساب 3",
+    "user": "01505mgbsu",
+    "pass": "110077qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "@ بنهاية الباسورد"
+  },
+  {
+    "name": "First Light 007 - حساب 4",
+    "user": "50675lrabz",
+    "pass": "220077qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "@ بنهاية الباسورد"
+  },
+  {
+    "name": "Beast of Reincarnation Deluxe",
+    "user": "020029146hg",
+    "pass": "112233qq@",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": "@ بنهاية الباسورد"
+  },
+  {
+    "name": "Mortal Shell 2 Devout Edition",
+    "user": "91462537bo",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "LEGO Batman: Legacy Of The Dark Knight",
+    "user": "29407081zh",
+    "pass": "ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة A Plague Tale (Innocence + Requiem)",
+    "user": "plageddv",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة Resonance: A Plague Tale Legacy",
+    "user": "50233811sj",
+    "pass": "1ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة The Sinking City (Remastered + 2)",
+    "user": "sinkingddv",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "سلسلة Sniper Elite كاملة (1 + 2 + 3 + 4 + 5 + Resistance)",
+    "user": "sinperddv",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "The blood of dawn walker",
+    "user": "ruaj42533",
+    "pass": "qq112233ddv1",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Metal gear v2 master collection",
+    "user": "metalcoddv",
+    "pass": "qq112233ddv1",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "Onimusha the way of sword",
+    "user": "whma43441",
+    "pass": "qq112233s1",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة God of War Ragnarök (حساب جديد)",
+    "user": "8109847892",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة Silent Hill & Titanfall Deluxe Edition",
+    "user": "785363142fk",
+    "pass": "027724pf",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة Control Resonant",
+    "user": "733841446es",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة Blackwood",
+    "user": "blackwoodddv",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة phantom blade zero deluxe 1",
+    "user": "76371990",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة phantom blade zero deluxe 2",
+    "user": "45291456fn",
+    "pass": "11ddv112233qq",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  },
+  {
+    "name": "لعبة modern warfare 4",
+    "user": "8771028734",
+    "pass": "7145821931",
+    "codeBot": "t.me/vipxdxrbot",
+    "note": ""
+  }
+];
+
+    function copyText(btn, text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+      const old = btn.innerText;
+      btn.innerText = "تم النسخ ✓";
+      btn.style.background = "#16a34a";
+      setTimeout(() => {
+        btn.innerText = old;
+        btn.style.background = "#2563eb";
+      }, 1200);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/\/g, "\\").replace(/'/g, "\'");
+    }
+
+    function renderGames() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("results");
+      const countEl = document.getElementById("countText");
+
+      const filtered = games.filter(g =>
+        g.name.toLowerCase().includes(q) ||
+        g.user.toLowerCase().includes(q) ||
+        (g.note && g.note.toLowerCase().includes(q))
+      );
+
+      countEl.textContent = `Showing ${filtered.length} of ${games.length}`;
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card empty">ماكو لعبة مطابقة للبحث.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(g => `
+        <div class="card">
+          <div class="game-title">${g.name}</div>
+          <div class="row">
+            <span class="val">User: <strong>${g.user}</strong></span>
+            <button onclick="copyText(this, '${escapeAttr(g.user)}')">نسخ اليوزر</button>
+          </div>
+          <div class="row">
+            <span class="val">Pass: <strong>${g.pass}</strong></span>
+            <button onclick="copyText(this, '${escapeAttr(g.pass)}')">نسخ الباس</button>
+          </div>
+          ${g.note ? `<div class="note">ملاحظة: ${g.note}</div>` : ""}
+          <div class="footer-note">
+            <span>كود الدخول من البوت:</span>
+            <a class="bot-link" href="https://${g.codeBot}" target="_blank" rel="noopener noreferrer">${g.codeBot}</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderGames();
+  </script>
+</body>
+</html>
